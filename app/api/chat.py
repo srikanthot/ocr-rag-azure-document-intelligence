@@ -94,4 +94,4 @@ async def chat(
         raise HTTPException(
             status_code=500,
             detail="An error occurred while processing your request. Please try again.",
-        )
+        ) from e

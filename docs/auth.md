@@ -101,9 +101,7 @@ token = credential.get_token("api://your-client-id/.default")
 from azure.identity import ClientSecretCredential
 
 credential = ClientSecretCredential(
-    tenant_id="your-tenant-id",
-    client_id="your-client-id",
-    client_secret="your-client-secret"
+    tenant_id="your-tenant-id", client_id="your-client-id", client_secret="your-client-secret"
 )
 token = credential.get_token("api://your-client-id/.default")
 ```

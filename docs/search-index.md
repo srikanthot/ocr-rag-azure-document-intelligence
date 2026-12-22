@@ -108,18 +108,14 @@ from azure.search.documents import SearchClient
 from azure.search.documents.models import VectorizedQuery
 
 # Hybrid search with vector and keyword
-vector_query = VectorizedQuery(
-    vector=query_embedding,
-    k_nearest_neighbors=TOP_K,
-    fields="content_vector"
-)
+vector_query = VectorizedQuery(vector=query_embedding, k_nearest_neighbors=TOP_K, fields="content_vector")
 
 results = search_client.search(
     search_text=user_query,
     vector_queries=[vector_query],
     select=["id", "manual_name", "page", "chunk_id", "content", "section_title"],
     filter="manual_name eq 'Safety_Manual.pdf'",  # Optional filter
-    top=TOP_K
+    top=TOP_K,
 )
 ```
 
@@ -209,13 +205,9 @@ index = SearchIndex(
     name="manuals-index",
     fields=[...],  # See infra/search-index.json
     vector_search=VectorSearch(
-        algorithms=[
-            HnswAlgorithmConfiguration(name="hnsw-algorithm")
-        ],
-        profiles=[
-            VectorSearchProfile(name="vector-profile", algorithm_configuration_name="hnsw-algorithm")
-        ]
-    )
+        algorithms=[HnswAlgorithmConfiguration(name="hnsw-algorithm")],
+        profiles=[VectorSearchProfile(name="vector-profile", algorithm_configuration_name="hnsw-algorithm")],
+    ),
 )
 
 index_client.create_or_update_index(index)

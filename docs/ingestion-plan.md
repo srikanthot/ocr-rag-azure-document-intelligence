@@ -52,10 +52,7 @@ from azure.ai.documentintelligence import DocumentIntelligenceClient
 
 # Use prebuilt-read model for general OCR
 # Use prebuilt-layout for structure-aware extraction
-poller = client.begin_analyze_document(
-    "prebuilt-read",
-    document=pdf_bytes
-)
+poller = client.begin_analyze_document("prebuilt-read", document=pdf_bytes)
 result = poller.result()
 ```
 
@@ -91,10 +88,7 @@ for page_num, page in enumerate(reader.pages):
 Run Azure Document Intelligence on extracted images to capture any text within diagrams:
 
 ```python
-poller = client.begin_analyze_document(
-    "prebuilt-read",
-    document=image_bytes
-)
+poller = client.begin_analyze_document("prebuilt-read", document=image_bytes)
 image_text = poller.result().content
 ```
 
@@ -112,11 +106,11 @@ response = openai_client.chat.completions.create(
             "role": "user",
             "content": [
                 {"type": "text", "text": "Describe this diagram in 2-3 sentences for search indexing."},
-                {"type": "image_url", "image_url": {"url": f"data:image/png;base64,{image_b64}"}}
-            ]
+                {"type": "image_url", "image_url": {"url": f"data:image/png;base64,{image_b64}"}},
+            ],
         }
     ],
-    max_tokens=150
+    max_tokens=150,
 )
 caption = response.choices[0].message.content
 ```
@@ -189,10 +183,7 @@ def chunk_text(text: str, metadata: dict) -> list[dict]:
 **Recommended**: `text-embedding-3-small` or `text-embedding-ada-002`
 
 ```python
-response = openai_client.embeddings.create(
-    model=EMBED_DEPLOYMENT,
-    input=chunk_text
-)
+response = openai_client.embeddings.create(model=EMBED_DEPLOYMENT, input=chunk_text)
 vector = response.data[0].embedding
 ```
 

@@ -15,9 +15,8 @@ import argparse
 import json
 import logging
 import sys
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
-from typing import Optional
 
 from azure.core.credentials import AzureKeyCredential
 from azure.search.documents import SearchClient
@@ -27,8 +26,8 @@ from dotenv import load_dotenv
 # Add parent directory to path for imports
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-from app.config import get_settings
 from app.clients.openai_client import get_openai_client
+from app.config import get_settings
 
 # Configure logging - do not log raw content
 logging.basicConfig(
@@ -48,7 +47,7 @@ def load_chunks(input_path: str) -> list[dict]:
         List of chunk dictionaries.
     """
     logger.info(f"Loading chunks from: {input_path}")
-    with open(input_path, "r", encoding="utf-8") as f:
+    with open(input_path, encoding="utf-8") as f:
         chunks = json.load(f)
     logger.info(f"Loaded {len(chunks)} chunks")
     return chunks
@@ -110,7 +109,7 @@ def generate_embeddings(
         embeddings = openai_client.get_embeddings_batch(texts)
 
         # Add embeddings to chunks
-        for chunk, embedding in zip(batch, embeddings):
+        for chunk, embedding in zip(batch, embeddings, strict=True):
             chunk["content_vector"] = embedding
 
     logger.info("Embedding generation complete")
@@ -127,7 +126,7 @@ def prepare_documents(chunks: list[dict]) -> list[dict]:
         List of documents ready for indexing.
     """
     documents = []
-    timestamp = datetime.now(timezone.utc).isoformat()
+    timestamp = datetime.now(UTC).isoformat()
 
     for chunk in chunks:
         doc = {
@@ -182,9 +181,7 @@ def upload_documents(
                     successful += 1
                 else:
                     failed += 1
-                    logger.warning(
-                        f"Failed to index document {result.key}: {result.error_message}"
-                    )
+                    logger.warning(f"Failed to index document {result.key}: {result.error_message}")
 
         except Exception as e:
             logger.error(f"Batch upload failed: {e}")
@@ -230,9 +227,7 @@ def main(input_path: str, dry_run: bool = False) -> int:
 
     valid_chunks = [c for c in chunks if validate_chunk(c)]
     if len(valid_chunks) < len(chunks):
-        logger.warning(
-            f"Skipping {len(chunks) - len(valid_chunks)} invalid chunks"
-        )
+        logger.warning(f"Skipping {len(chunks) - len(valid_chunks)} invalid chunks")
 
     if not valid_chunks:
         logger.error("No valid chunks to process")
@@ -253,8 +248,7 @@ def main(input_path: str, dry_run: bool = False) -> int:
         logger.info(f"Dry run: would upload {len(documents)} documents")
         for doc in documents:
             logger.info(
-                f"  - {doc['id']}: {doc['manual_name']} p{doc['page']} "
-                f"(vector dim: {len(doc['content_vector'])})"
+                f"  - {doc['id']}: {doc['manual_name']} p{doc['page']} (vector dim: {len(doc['content_vector'])})"
             )
         return 0
 
@@ -279,9 +273,7 @@ def main(input_path: str, dry_run: bool = False) -> int:
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(
-        description="Index manual chunks into Azure AI Search"
-    )
+    parser = argparse.ArgumentParser(description="Index manual chunks into Azure AI Search")
     parser.add_argument(
         "--input",
         "-i",

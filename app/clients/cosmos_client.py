@@ -33,7 +33,9 @@ class AzureCosmosClient:
             )
             self._database = self._get_or_create_database(settings.cosmos_database)
             self._container = self._get_or_create_container(settings.cosmos_container)
-            logger.info(f"Cosmos DB client initialized (database={settings.cosmos_database}, container={settings.cosmos_container})")
+            logger.info(
+                f"Cosmos DB client initialized (database={settings.cosmos_database}, container={settings.cosmos_container})"
+            )
         except Exception as e:
             logger.error(f"Failed to initialize Cosmos DB client: {e}")
             self._client = None

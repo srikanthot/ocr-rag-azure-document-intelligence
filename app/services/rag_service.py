@@ -69,9 +69,7 @@ CITATION FORMAT:
         retrieval_metadata = self._extract_retrieval_metadata(results)
 
         # Step 2: Check grounding quality
-        is_grounded, reason, follow_up = self.grounding_service.check_retrieval_quality(
-            results
-        )
+        is_grounded, reason, follow_up = self.grounding_service.check_retrieval_quality(results)
 
         if not is_grounded:
             logger.info(f"Grounding check failed: {reason}")
@@ -96,9 +94,7 @@ CITATION FORMAT:
         if not citations:
             # Re-prompt once to add citations
             logger.info("No citations found, re-prompting for citations")
-            answer_text = self._generate_answer_with_citation_reminder(
-                request.question, context, answer_text
-            )
+            answer_text = self._generate_answer_with_citation_reminder(request.question, context, answer_text)
             citations = self._extract_citations(answer_text, results)
 
         # Validate all citations against retrieved results
@@ -132,13 +128,15 @@ CITATION FORMAT:
         """
         metadata = []
         for r in results:
-            metadata.append({
-                "manual_name": r.manual_name,
-                "page": r.page,
-                "chunk_id": r.chunk_id,
-                "score": r.score,
-                "reranker_score": r.reranker_score,
-            })
+            metadata.append(
+                {
+                    "manual_name": r.manual_name,
+                    "page": r.page,
+                    "chunk_id": r.chunk_id,
+                    "score": r.score,
+                    "reranker_score": r.reranker_score,
+                }
+            )
         return metadata
 
     def _generate_answer(self, question: str, context: str) -> str:
@@ -231,7 +229,7 @@ ANSWER WITH CITATIONS:"""
             List of Citation objects.
         """
         # Find all source references in the answer
-        source_pattern = r'\[Source\s*(\d+)\]'
+        source_pattern = r"\[Source\s*(\d+)\]"
         matches = re.findall(source_pattern, answer, re.IGNORECASE)
 
         # Get unique source numbers

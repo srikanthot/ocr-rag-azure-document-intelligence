@@ -86,9 +86,15 @@ class OpenAIClient:
 _openai_client: Optional[OpenAIClient] = None
 
 
-def get_openai_client() -> OpenAIClient:
-    """Get or create the OpenAI client singleton."""
+def get_openai_client():
+    """Get or create the chat/embedding client singleton (Azure OpenAI, or the
+    offline extractive answerer when LLM_PROVIDER=mock)."""
     global _openai_client
     if _openai_client is None:
-        _openai_client = OpenAIClient()
+        if get_settings().llm_provider == "mock":
+            from app.clients.mock_llm import ExtractiveChatClient
+
+            _openai_client = ExtractiveChatClient()
+        else:
+            _openai_client = OpenAIClient()
     return _openai_client

@@ -11,6 +11,10 @@ from app.models import Citation
 logger = logging.getLogger(__name__)
 
 
+def _rel(r: SearchResult) -> float:
+    return r.relevance if r.relevance is not None else r.score
+
+
 class GroundingService:
     """Service for ensuring responses are grounded in retrieved content."""
 
@@ -18,7 +22,9 @@ class GroundingService:
     NO_ANSWER_RESPONSE = "I don't know based on the available manuals."
 
     # Follow-up questions for different scenarios
-    FOLLOW_UP_NO_RESULTS = "Could you provide more details such as the manual name, equipment ID, or specific section you're asking about?"
+    FOLLOW_UP_NO_RESULTS = (
+        "Could you provide more details such as the manual name, equipment ID, or specific section you're asking about?"
+    )
     FOLLOW_UP_UNCLEAR = "Could you rephrase your question or specify which manual or topic you're interested in?"
 
     def __init__(self):
@@ -49,13 +55,10 @@ class GroundingService:
                 self.FOLLOW_UP_NO_RESULTS,
             )
 
-        # Check top result score
-        top_score = results[0].score
+        # Check top result relevance (normalised 0..1; see SearchResult.relevance)
+        top_score = _rel(results[0])
         if top_score < self.min_grounded_score:
-            logger.info(
-                f"Grounding check failed: top score {top_score:.4f} "
-                f"< threshold {self.min_grounded_score}"
-            )
+            logger.info(f"Grounding check failed: top score {top_score:.4f} < threshold {self.min_grounded_score}")
             return (
                 False,
                 f"Retrieved content relevance ({top_score:.2f}) below threshold",
@@ -63,12 +66,8 @@ class GroundingService:
             )
 
         # Count results above threshold
-        relevant_count = sum(
-            1 for r in results if r.score >= self.min_grounded_score
-        )
-        logger.info(
-            f"Grounding check passed: {relevant_count} results above threshold"
-        )
+        relevant_count = sum(1 for r in results if _rel(r) >= self.min_grounded_score)
+        logger.info(f"Grounding check passed: {relevant_count} results above threshold")
 
         return (True, f"{relevant_count} relevant chunks found", None)
 
@@ -93,7 +92,7 @@ class GroundingService:
             return content
 
         # Try to break at sentence boundary
-        sentences = re.split(r'(?<=[.!?])\s+', content)
+        sentences = re.split(r"(?<=[.!?])\s+", content)
         quote = ""
         for sentence in sentences:
             if len(quote) + len(sentence) + 1 <= max_length:
@@ -103,7 +102,7 @@ class GroundingService:
 
         # If no complete sentence fits, truncate with ellipsis
         if not quote:
-            quote = content[:max_length - 3].rsplit(" ", 1)[0] + "..."
+            quote = content[: max_length - 3].rsplit(" ", 1)[0] + "..."
 
         return quote
 
@@ -150,10 +149,7 @@ class GroundingService:
             if citation.chunk_id in valid_chunk_ids:
                 valid_citations.append(citation)
             else:
-                logger.warning(
-                    f"Removed invalid citation: {citation.chunk_id} "
-                    "not in retrieved results"
-                )
+                logger.warning(f"Removed invalid citation: {citation.chunk_id} not in retrieved results")
 
         return valid_citations
 
@@ -174,7 +170,7 @@ class GroundingService:
         if not results or not citations:
             return "low"
 
-        top_score = results[0].score
+        top_score = _rel(results[0])
         num_citations = len(citations)
 
         # High confidence: strong retrieval score and multiple citations

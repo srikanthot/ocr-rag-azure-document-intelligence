@@ -70,13 +70,9 @@ class TestGroundingService:
             ),
         ]
 
-    def test_check_retrieval_quality_with_good_results(
-        self, grounding_service, sample_results
-    ):
+    def test_check_retrieval_quality_with_good_results(self, grounding_service, sample_results):
         """Test that good retrieval results pass grounding check."""
-        is_grounded, reason, follow_up = grounding_service.check_retrieval_quality(
-            sample_results
-        )
+        is_grounded, reason, follow_up = grounding_service.check_retrieval_quality(sample_results)
 
         assert is_grounded is True
         assert "relevant chunks found" in reason
@@ -91,13 +87,9 @@ class TestGroundingService:
         assert follow_up is not None
         assert "manual name" in follow_up.lower() or "details" in follow_up.lower()
 
-    def test_check_retrieval_quality_with_low_scores(
-        self, grounding_service, low_score_results
-    ):
+    def test_check_retrieval_quality_with_low_scores(self, grounding_service, low_score_results):
         """Test that low-score results fail grounding check."""
-        is_grounded, reason, follow_up = grounding_service.check_retrieval_quality(
-            low_score_results
-        )
+        is_grounded, reason, follow_up = grounding_service.check_retrieval_quality(low_score_results)
 
         assert is_grounded is False
         assert "below threshold" in reason
@@ -296,9 +288,7 @@ class TestAntiHallucination:
             ),
         ]
 
-        is_grounded, reason, follow_up = grounding_service.check_retrieval_quality(
-            low_score_results
-        )
+        is_grounded, reason, follow_up = grounding_service.check_retrieval_quality(low_score_results)
 
         assert is_grounded is False
         assert "below threshold" in reason
@@ -335,9 +325,7 @@ class TestAntiHallucination:
             ),
         ]
 
-        validated = grounding_service.validate_citations(
-            hallucinated_citations, real_results
-        )
+        validated = grounding_service.validate_citations(hallucinated_citations, real_results)
 
         # All hallucinated citations should be removed
         assert len(validated) == 0

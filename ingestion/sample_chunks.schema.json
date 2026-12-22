@@ -5,28 +5,42 @@
     "type": "array",
     "items": {
         "type": "object",
-        "required": ["id", "manual_name", "page", "chunk_id", "content"],
+        "required": [
+            "id",
+            "manual_name",
+            "page",
+            "chunk_id",
+            "content"
+        ],
         "properties": {
             "id": {
                 "type": "string",
                 "description": "Unique document identifier (format: {manual_slug}_{page}_{chunk_num})",
-                "examples": ["safety_manual_v2_p42_c3"]
+                "examples": [
+                    "safety_manual_v2_p42_c3"
+                ]
             },
             "manual_name": {
                 "type": "string",
                 "description": "Source PDF filename",
-                "examples": ["Safety_Manual_v2.pdf"]
+                "examples": [
+                    "Safety_Manual_v2.pdf"
+                ]
             },
             "page": {
                 "type": "integer",
                 "description": "Page number (1-indexed)",
                 "minimum": 1,
-                "examples": [42]
+                "examples": [
+                    42
+                ]
             },
             "chunk_id": {
                 "type": "string",
                 "description": "Unique chunk identifier (same as id)",
-                "examples": ["safety_manual_v2_p42_c3"]
+                "examples": [
+                    "safety_manual_v2_p42_c3"
+                ]
             },
             "content": {
                 "type": "string",
@@ -34,14 +48,51 @@
                 "minLength": 1
             },
             "image_caption": {
-                "type": ["string", "null"],
+                "type": [
+                    "string",
+                    "null"
+                ],
                 "description": "Generated caption for images/diagrams (optional)",
-                "examples": ["Diagram showing emergency exit routes on floor 3"]
+                "examples": [
+                    "Diagram showing emergency exit routes on floor 3"
+                ]
             },
             "section_title": {
-                "type": ["string", "null"],
+                "type": [
+                    "string",
+                    "null"
+                ],
                 "description": "Section heading for context (optional)",
-                "examples": ["Emergency Procedures"]
+                "examples": [
+                    "Emergency Procedures"
+                ]
+            },
+            "extraction": {
+                "type": [
+                    "string",
+                    "null"
+                ],
+                "description": "How the text was obtained: docintel, tesseract or native",
+                "examples": [
+                    "docintel"
+                ]
+            },
+            "ocr_confidence": {
+                "type": [
+                    "number",
+                    "null"
+                ],
+                "description": "Mean OCR word confidence for the page (0-100)",
+                "examples": [
+                    94.5
+                ]
+            },
+            "handwritten": {
+                "type": [
+                    "boolean",
+                    "null"
+                ],
+                "description": "True when Document Intelligence marked the text as handwritten"
             }
         },
         "additionalProperties": false

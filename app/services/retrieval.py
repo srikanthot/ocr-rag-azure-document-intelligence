@@ -50,15 +50,9 @@ class RetrievalService:
         )
 
         # Log retrieval metadata (not content)
-        logger.info(
-            f"Retrieved {len(results)} chunks for query "
-            f"(top_k={k}, filter={filter_expr})"
-        )
+        logger.info(f"Retrieved {len(results)} chunks for query (top_k={k}, filter={filter_expr})")
         for i, r in enumerate(results):
-            logger.debug(
-                f"  [{i+1}] {r.manual_name} p{r.page} ({r.chunk_id}) "
-                f"score={r.score:.4f}"
-            )
+            logger.debug(f"  [{i + 1}] {r.manual_name} p{r.page} ({r.chunk_id}) score={r.score:.4f}")
 
         return results
 
@@ -75,7 +69,8 @@ class RetrievalService:
             return False
 
         # Check if top result meets minimum score threshold
-        top_score = results[0].score
+        top = results[0]
+        top_score = top.relevance if top.relevance is not None else top.score
         return top_score >= self.min_grounded_score
 
     def get_context_for_prompt(

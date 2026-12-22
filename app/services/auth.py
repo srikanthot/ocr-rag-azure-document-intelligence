@@ -6,7 +6,7 @@ Supports two authentication modes switchable via AUTH_MODE environment variable:
 """
 
 import logging
-from enum import Enum
+from enum import StrEnum
 from typing import Optional
 
 from fastapi import Depends, HTTPException, Request, status
@@ -17,7 +17,7 @@ from app.config import get_settings
 logger = logging.getLogger(__name__)
 
 
-class AuthMode(str, Enum):
+class AuthMode(StrEnum):
     """Authentication mode enumeration."""
 
     API_KEY = "api_key"
@@ -128,7 +128,7 @@ async def verify_managed_identity(request: Request) -> dict:
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Invalid or expired token",
             headers={"WWW-Authenticate": "Bearer"},
-        )
+        ) from e
 
 
 async def _validate_entra_token(token: str, settings) -> dict:

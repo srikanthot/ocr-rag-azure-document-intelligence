@@ -7,7 +7,7 @@ storing sensitive content like full retrieved chunks or manual content.
 import logging
 import time
 import uuid
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Optional
 
 from app.clients.cosmos_client import get_cosmos_client
@@ -71,7 +71,7 @@ class AuditService:
             "id": request_id,
             "session_id": session_id or "anonymous",
             "user_id": user_id,
-            "timestamp": datetime.now(timezone.utc).isoformat(),
+            "timestamp": datetime.now(UTC).isoformat(),
             "question": question,
             "retrieval_metadata": self._sanitize_retrieval_metadata(retrieval_metadata),
             "response_metadata": response_metadata,
@@ -106,13 +106,15 @@ class AuditService:
         """
         sanitized = []
         for result in retrieval_results:
-            sanitized.append({
-                "manual_name": result.get("manual_name"),
-                "page": result.get("page"),
-                "chunk_id": result.get("chunk_id"),
-                "score": result.get("score"),
-                "reranker_score": result.get("reranker_score"),
-            })
+            sanitized.append(
+                {
+                    "manual_name": result.get("manual_name"),
+                    "page": result.get("page"),
+                    "chunk_id": result.get("chunk_id"),
+                    "score": result.get("score"),
+                    "reranker_score": result.get("reranker_score"),
+                }
+            )
         return sanitized
 
     def get_session_history(self, session_id: str) -> list[dict]:

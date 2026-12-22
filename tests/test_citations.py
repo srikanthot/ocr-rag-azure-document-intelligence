@@ -3,7 +3,7 @@
 import pytest
 
 from app.clients.search_client import SearchResult
-from app.models import Citation, ChatRequest, ChatResponse
+from app.models import ChatResponse, Citation
 from app.services.grounding import GroundingService
 
 
@@ -51,9 +51,7 @@ class TestCitationExtraction:
             ),
         ]
 
-    def test_create_citation_includes_all_required_fields(
-        self, grounding_service, sample_results
-    ):
+    def test_create_citation_includes_all_required_fields(self, grounding_service, sample_results):
         """Test that created citations include all required fields."""
         result = sample_results[0]
         citation = grounding_service.create_citation_from_result(result)
@@ -176,9 +174,7 @@ class TestCitationIntegrity:
             ),
         ]
 
-    def test_citation_must_match_retrieved_chunk_id(
-        self, grounding_service, retrieved_results
-    ):
+    def test_citation_must_match_retrieved_chunk_id(self, grounding_service, retrieved_results):
         """Test that citations must have chunk_id matching retrieved results."""
         # Valid citation - chunk_id exists in retrieved results
         valid_citation = Citation(
@@ -196,16 +192,12 @@ class TestCitationIntegrity:
             quote="Made up content",
         )
 
-        validated = grounding_service.validate_citations(
-            [valid_citation, invalid_citation], retrieved_results
-        )
+        validated = grounding_service.validate_citations([valid_citation, invalid_citation], retrieved_results)
 
         assert len(validated) == 1
         assert validated[0].chunk_id == "manual_a_p1_c1"
 
-    def test_citation_with_wrong_manual_name_but_valid_chunk_id(
-        self, grounding_service, retrieved_results
-    ):
+    def test_citation_with_wrong_manual_name_but_valid_chunk_id(self, grounding_service, retrieved_results):
         """Test that chunk_id is the primary validation key, not manual_name."""
         # Citation with mismatched manual_name but valid chunk_id
         # This tests that we validate by chunk_id, not by manual_name
@@ -221,9 +213,7 @@ class TestCitationIntegrity:
         # Should still be valid because chunk_id matches
         assert len(validated) == 1
 
-    def test_all_citations_must_be_from_retrieval(
-        self, grounding_service, retrieved_results
-    ):
+    def test_all_citations_must_be_from_retrieval(self, grounding_service, retrieved_results):
         """Test that every citation must correspond to a retrieved chunk."""
         citations = [
             Citation(

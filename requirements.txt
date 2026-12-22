@@ -9,13 +9,15 @@ azure-search-documents>=11.4.0
 azure-identity>=1.15.0
 openai>=1.10.0
 
-# PDF processing
-pypdf>=3.17.0
-pdf2image>=1.16.3
+# PDF processing and local OCR (offline ingestion)
+pymupdf>=1.24.0
+pytesseract>=0.3.10
+opencv-python-headless>=4.9.0
 pillow>=10.2.0
+reportlab>=4.0.0  # sample documents
 
 # Azure Document Intelligence (OCR)
-azure-ai-documentintelligence>=1.0.0b1
+azure-ai-documentintelligence>=1.0.0
 
 # Azure Blob Storage
 azure-storage-blob>=12.19.0
@@ -23,7 +25,8 @@ azure-storage-blob>=12.19.0
 # Azure Cosmos DB (for audit logging)
 azure-cosmos>=4.5.0
 
-# Testing
+# Testing and linting
 pytest>=7.4.0
 pytest-asyncio>=0.23.0
 httpx>=0.26.0
+ruff>=0.5.0

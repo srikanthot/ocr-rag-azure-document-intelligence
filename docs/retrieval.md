@@ -58,10 +58,7 @@ Recommended: Start with 6, adjust based on answer quality.
 from app.clients.search_client import get_search_client
 
 client = get_search_client()
-results = client.hybrid_search(
-    query="What are the fire safety procedures?",
-    top_k=6
-)
+results = client.hybrid_search(query="What are the fire safety procedures?", top_k=6)
 
 for result in results:
     print(f"{result.manual_name} p{result.page}: score={result.score}")
@@ -71,16 +68,10 @@ for result in results:
 
 ```python
 # Search within a specific manual
-results = client.hybrid_search(
-    query="emergency evacuation",
-    filter_expression="manual_name eq 'Safety_Manual.pdf'"
-)
+results = client.hybrid_search(query="emergency evacuation", filter_expression="manual_name eq 'Safety_Manual.pdf'")
 
 # Search within page range
-results = client.hybrid_search(
-    query="maintenance schedule",
-    filter_expression="page ge 10 and page le 50"
-)
+results = client.hybrid_search(query="maintenance schedule", filter_expression="page ge 10 and page le 50")
 ```
 
 ## Retrieval Service
@@ -93,10 +84,7 @@ from app.services.retrieval import get_retrieval_service
 service = get_retrieval_service()
 
 # Retrieve chunks
-results = service.retrieve(
-    query="How do I reset the control panel?",
-    top_k=6
-)
+results = service.retrieve(query="How do I reset the control panel?", top_k=6)
 
 # Check if results are relevant
 if service.has_relevant_results(results):

@@ -8,8 +8,8 @@ from azure.core.credentials import AzureKeyCredential
 from azure.search.documents import SearchClient
 from azure.search.documents.models import VectorizedQuery
 
-from app.config import get_settings
 from app.clients.openai_client import get_openai_client
+from app.config import get_settings
 
 logger = logging.getLogger(__name__)
 
@@ -27,6 +27,11 @@ class SearchResult:
     image_caption: Optional[str]
     score: float
     reranker_score: Optional[float] = None
+    # Relevance on a 0..1 scale used by the grounding gate. Raw hybrid scores
+    # are Reciprocal Rank Fusion values (at most ~0.033 per query), so they
+    # cannot be compared with a threshold like 0.5; the semantic reranker score
+    # (0..4) is normalised instead, with a normalised RRF score as fallback.
+    relevance: Optional[float] = None
 
     def to_dict(self) -> dict:
         """Convert to dictionary."""
@@ -40,7 +45,17 @@ class SearchResult:
             "image_caption": self.image_caption,
             "score": self.score,
             "reranker_score": self.reranker_score,
+            "relevance": self.relevance,
         }
+
+
+RRF_MAX_PER_QUERY = 1 / 61  # rank-1 contribution 1 / (k + 1) with Azure AI Search k = 60
+
+
+def normalised_relevance(score: float, reranker_score: Optional[float], queries: int = 2) -> float:
+    if reranker_score is not None:
+        return max(0.0, min(1.0, reranker_score / 4.0))
+    return max(0.0, min(1.0, score / (RRF_MAX_PER_QUERY * queries)))
 
 
 class AzureSearchClient:
@@ -56,6 +71,7 @@ class AzureSearchClient:
         )
         self.openai_client = get_openai_client()
         self.top_k = settings.top_k
+        self.semantic_config = settings.semantic_config
 
     def hybrid_search(
         self,
@@ -88,19 +104,23 @@ class AzureSearchClient:
         # Create vector query
         vector_query = VectorizedQuery(
             vector=query_embedding,
-            k_nearest_neighbors=k,
+            k_nearest_neighbors=50,  # wide vector recall; RRF and the reranker narrow it to top_k
             fields="content_vector",
         )
 
-        # Perform hybrid search
-        # Azure AI Search automatically combines vector and keyword results using RRF
+        # Hybrid search: BM25 + vector fused with RRF, then reordered by the
+        # semantic ranker when a semantic configuration is set.
         logger.info(f"Executing hybrid search with top_k={k}")
+        semantic = {}
+        if self.semantic_config:
+            semantic = {"query_type": "semantic", "semantic_configuration_name": self.semantic_config}
         results = self.client.search(
             search_text=query,  # Keyword search (BM25)
             vector_queries=[vector_query],  # Vector search
             select=["id", "manual_name", "page", "chunk_id", "content", "section_title", "image_caption"],
             filter=filter_expression,
             top=k,
+            **semantic,
         )
 
         # Convert to SearchResult objects
@@ -116,6 +136,7 @@ class AzureSearchClient:
                 image_caption=result.get("image_caption"),
                 score=result["@search.score"],
                 reranker_score=result.get("@search.reranker_score"),
+                relevance=normalised_relevance(result["@search.score"], result.get("@search.reranker_score")),
             )
             search_results.append(search_result)
 
@@ -218,9 +239,15 @@ class AzureSearchClient:
 _search_client: Optional[AzureSearchClient] = None
 
 
-def get_search_client() -> AzureSearchClient:
-    """Get or create the search client singleton."""
+def get_search_client():
+    """Get or create the search client singleton (Azure AI Search, or the local
+    index when SEARCH_BACKEND=local)."""
     global _search_client
     if _search_client is None:
-        _search_client = AzureSearchClient()
+        if get_settings().search_backend == "local":
+            from app.clients.local_search import LocalSearchClient
+
+            _search_client = LocalSearchClient()
+        else:
+            _search_client = AzureSearchClient()
     return _search_client

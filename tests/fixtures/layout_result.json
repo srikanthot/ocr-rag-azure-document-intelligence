@@ -1,0 +1,837 @@
+{
+ "apiVersion": "2024-11-30",
+ "modelId": "prebuilt-layout",
+ "content": "Contoso Energy | Field Form FF-12\nPad-Mount Transformer Inspection Report\n1 Visual inspection\nCabinet locked and labelled. No oil leaks at the drain valve. Paint in good condition.\n2 Measurements\nReading\nValue\nLimit\nTop-oil temperature\n62 C\n95 C max\nSecondary voltage A-N\n276 V\n263 to 291 V\nPage 1 of 2\n3 Notes\nHum louder than normal after storm - recheck in 2 weeks. J.A.\nLBS-1\nT1 500 kVA\nContoso Energy | Field Form FF-12",
+ "pages": [
+  {
+   "pageNumber": 1,
+   "width": 8.5,
+   "height": 11,
+   "unit": "inch",
+   "words": [
+    {
+     "content": "x",
+     "confidence": 0.98
+    },
+    {
+     "content": "y",
+     "confidence": 0.96
+    }
+   ]
+  },
+  {
+   "pageNumber": 2,
+   "width": 8.5,
+   "height": 11,
+   "unit": "inch",
+   "words": [
+    {
+     "content": "x",
+     "confidence": 0.71
+    },
+    {
+     "content": "y",
+     "confidence": 0.67
+    }
+   ]
+  }
+ ],
+ "paragraphs": [
+  {
+   "content": "Contoso Energy | Field Form FF-12",
+   "boundingRegions": [
+    {
+     "pageNumber": 1,
+     "polygon": [
+      1,
+      1,
+      7,
+      1,
+      7,
+      1.3,
+      1,
+      1.3
+     ]
+    }
+   ],
+   "spans": [
+    {
+     "offset": 0,
+     "length": 33
+    }
+   ],
+   "role": "pageHeader"
+  },
+  {
+   "content": "Pad-Mount Transformer Inspection Report",
+   "boundingRegions": [
+    {
+     "pageNumber": 1,
+     "polygon": [
+      1,
+      1,
+      7,
+      1,
+      7,
+      1.3,
+      1,
+      1.3
+     ]
+    }
+   ],
+   "spans": [
+    {
+     "offset": 34,
+     "length": 39
+    }
+   ],
+   "role": "title"
+  },
+  {
+   "content": "1 Visual inspection",
+   "boundingRegions": [
+    {
+     "pageNumber": 1,
+     "polygon": [
+      1,
+      1,
+      7,
+      1,
+      7,
+      1.3,
+      1,
+      1.3
+     ]
+    }
+   ],
+   "spans": [
+    {
+     "offset": 74,
+     "length": 19
+    }
+   ],
+   "role": "sectionHeading"
+  },
+  {
+   "content": "Cabinet locked and labelled. No oil leaks at the drain valve. Paint in good condition.",
+   "boundingRegions": [
+    {
+     "pageNumber": 1,
+     "polygon": [
+      1,
+      1,
+      7,
+      1,
+      7,
+      1.3,
+      1,
+      1.3
+     ]
+    }
+   ],
+   "spans": [
+    {
+     "offset": 94,
+     "length": 86
+    }
+   ]
+  },
+  {
+   "content": "2 Measurements",
+   "boundingRegions": [
+    {
+     "pageNumber": 1,
+     "polygon": [
+      1,
+      1,
+      7,
+      1,
+      7,
+      1.3,
+      1,
+      1.3
+     ]
+    }
+   ],
+   "spans": [
+    {
+     "offset": 181,
+     "length": 14
+    }
+   ],
+   "role": "sectionHeading"
+  },
+  {
+   "content": "Reading",
+   "boundingRegions": [
+    {
+     "pageNumber": 1,
+     "polygon": [
+      1,
+      1,
+      7,
+      1,
+      7,
+      1.3,
+      1,
+      1.3
+     ]
+    }
+   ],
+   "spans": [
+    {
+     "offset": 196,
+     "length": 7
+    }
+   ]
+  },
+  {
+   "content": "Value",
+   "boundingRegions": [
+    {
+     "pageNumber": 1,
+     "polygon": [
+      1,
+      1,
+      7,
+      1,
+      7,
+      1.3,
+      1,
+      1.3
+     ]
+    }
+   ],
+   "spans": [
+    {
+     "offset": 204,
+     "length": 5
+    }
+   ]
+  },
+  {
+   "content": "Limit",
+   "boundingRegions": [
+    {
+     "pageNumber": 1,
+     "polygon": [
+      1,
+      1,
+      7,
+      1,
+      7,
+      1.3,
+      1,
+      1.3
+     ]
+    }
+   ],
+   "spans": [
+    {
+     "offset": 210,
+     "length": 5
+    }
+   ]
+  },
+  {
+   "content": "Top-oil temperature",
+   "boundingRegions": [
+    {
+     "pageNumber": 1,
+     "polygon": [
+      1,
+      1,
+      7,
+      1,
+      7,
+      1.3,
+      1,
+      1.3
+     ]
+    }
+   ],
+   "spans": [
+    {
+     "offset": 216,
+     "length": 19
+    }
+   ]
+  },
+  {
+   "content": "62 C",
+   "boundingRegions": [
+    {
+     "pageNumber": 1,
+     "polygon": [
+      1,
+      1,
+      7,
+      1,
+      7,
+      1.3,
+      1,
+      1.3
+     ]
+    }
+   ],
+   "spans": [
+    {
+     "offset": 236,
+     "length": 4
+    }
+   ]
+  },
+  {
+   "content": "95 C max",
+   "boundingRegions": [
+    {
+     "pageNumber": 1,
+     "polygon": [
+      1,
+      1,
+      7,
+      1,
+      7,
+      1.3,
+      1,
+      1.3
+     ]
+    }
+   ],
+   "spans": [
+    {
+     "offset": 241,
+     "length": 8
+    }
+   ]
+  },
+  {
+   "content": "Secondary voltage A-N",
+   "boundingRegions": [
+    {
+     "pageNumber": 1,
+     "polygon": [
+      1,
+      1,
+      7,
+      1,
+      7,
+      1.3,
+      1,
+      1.3
+     ]
+    }
+   ],
+   "spans": [
+    {
+     "offset": 250,
+     "length": 21
+    }
+   ]
+  },
+  {
+   "content": "276 V",
+   "boundingRegions": [
+    {
+     "pageNumber": 1,
+     "polygon": [
+      1,
+      1,
+      7,
+      1,
+      7,
+      1.3,
+      1,
+      1.3
+     ]
+    }
+   ],
+   "spans": [
+    {
+     "offset": 272,
+     "length": 5
+    }
+   ]
+  },
+  {
+   "content": "263 to 291 V",
+   "boundingRegions": [
+    {
+     "pageNumber": 1,
+     "polygon": [
+      1,
+      1,
+      7,
+      1,
+      7,
+      1.3,
+      1,
+      1.3
+     ]
+    }
+   ],
+   "spans": [
+    {
+     "offset": 278,
+     "length": 12
+    }
+   ]
+  },
+  {
+   "content": "Page 1 of 2",
+   "boundingRegions": [
+    {
+     "pageNumber": 1,
+     "polygon": [
+      1,
+      1,
+      7,
+      1,
+      7,
+      1.3,
+      1,
+      1.3
+     ]
+    }
+   ],
+   "spans": [
+    {
+     "offset": 291,
+     "length": 11
+    }
+   ],
+   "role": "pageNumber"
+  },
+  {
+   "content": "3 Notes",
+   "boundingRegions": [
+    {
+     "pageNumber": 2,
+     "polygon": [
+      1,
+      1,
+      7,
+      1,
+      7,
+      1.3,
+      1,
+      1.3
+     ]
+    }
+   ],
+   "spans": [
+    {
+     "offset": 303,
+     "length": 7
+    }
+   ],
+   "role": "sectionHeading"
+  },
+  {
+   "content": "Hum louder than normal after storm - recheck in 2 weeks. J.A.",
+   "boundingRegions": [
+    {
+     "pageNumber": 2,
+     "polygon": [
+      1,
+      1,
+      7,
+      1,
+      7,
+      1.3,
+      1,
+      1.3
+     ]
+    }
+   ],
+   "spans": [
+    {
+     "offset": 311,
+     "length": 61
+    }
+   ]
+  },
+  {
+   "content": "LBS-1",
+   "boundingRegions": [
+    {
+     "pageNumber": 2,
+     "polygon": [
+      1,
+      1,
+      7,
+      1,
+      7,
+      1.3,
+      1,
+      1.3
+     ]
+    }
+   ],
+   "spans": [
+    {
+     "offset": 373,
+     "length": 5
+    }
+   ]
+  },
+  {
+   "content": "T1 500 kVA",
+   "boundingRegions": [
+    {
+     "pageNumber": 2,
+     "polygon": [
+      1,
+      1,
+      7,
+      1,
+      7,
+      1.3,
+      1,
+      1.3
+     ]
+    }
+   ],
+   "spans": [
+    {
+     "offset": 379,
+     "length": 10
+    }
+   ]
+  },
+  {
+   "content": "Contoso Energy | Field Form FF-12",
+   "boundingRegions": [
+    {
+     "pageNumber": 2,
+     "polygon": [
+      1,
+      1,
+      7,
+      1,
+      7,
+      1.3,
+      1,
+      1.3
+     ]
+    }
+   ],
+   "spans": [
+    {
+     "offset": 390,
+     "length": 33
+    }
+   ],
+   "role": "pageFooter"
+  }
+ ],
+ "tables": [
+  {
+   "rowCount": 3,
+   "columnCount": 3,
+   "cells": [
+    {
+     "rowIndex": 0,
+     "columnIndex": 0,
+     "content": "Reading",
+     "boundingRegions": [
+      {
+       "pageNumber": 1,
+       "polygon": [
+        1,
+        1,
+        7,
+        1,
+        7,
+        1.3,
+        1,
+        1.3
+       ]
+      }
+     ],
+     "spans": [
+      {
+       "offset": 196,
+       "length": 7
+      }
+     ],
+     "kind": "columnHeader"
+    },
+    {
+     "rowIndex": 0,
+     "columnIndex": 1,
+     "content": "Value",
+     "boundingRegions": [
+      {
+       "pageNumber": 1,
+       "polygon": [
+        1,
+        1,
+        7,
+        1,
+        7,
+        1.3,
+        1,
+        1.3
+       ]
+      }
+     ],
+     "spans": [
+      {
+       "offset": 204,
+       "length": 5
+      }
+     ],
+     "kind": "columnHeader"
+    },
+    {
+     "rowIndex": 0,
+     "columnIndex": 2,
+     "content": "Limit",
+     "boundingRegions": [
+      {
+       "pageNumber": 1,
+       "polygon": [
+        1,
+        1,
+        7,
+        1,
+        7,
+        1.3,
+        1,
+        1.3
+       ]
+      }
+     ],
+     "spans": [
+      {
+       "offset": 210,
+       "length": 5
+      }
+     ],
+     "kind": "columnHeader"
+    },
+    {
+     "rowIndex": 1,
+     "columnIndex": 0,
+     "content": "Top-oil temperature",
+     "boundingRegions": [
+      {
+       "pageNumber": 1,
+       "polygon": [
+        1,
+        1,
+        7,
+        1,
+        7,
+        1.3,
+        1,
+        1.3
+       ]
+      }
+     ],
+     "spans": [
+      {
+       "offset": 216,
+       "length": 19
+      }
+     ]
+    },
+    {
+     "rowIndex": 1,
+     "columnIndex": 1,
+     "content": "62 C",
+     "boundingRegions": [
+      {
+       "pageNumber": 1,
+       "polygon": [
+        1,
+        1,
+        7,
+        1,
+        7,
+        1.3,
+        1,
+        1.3
+       ]
+      }
+     ],
+     "spans": [
+      {
+       "offset": 236,
+       "length": 4
+      }
+     ]
+    },
+    {
+     "rowIndex": 1,
+     "columnIndex": 2,
+     "content": "95 C max",
+     "boundingRegions": [
+      {
+       "pageNumber": 1,
+       "polygon": [
+        1,
+        1,
+        7,
+        1,
+        7,
+        1.3,
+        1,
+        1.3
+       ]
+      }
+     ],
+     "spans": [
+      {
+       "offset": 241,
+       "length": 8
+      }
+     ]
+    },
+    {
+     "rowIndex": 2,
+     "columnIndex": 0,
+     "content": "Secondary voltage A-N",
+     "boundingRegions": [
+      {
+       "pageNumber": 1,
+       "polygon": [
+        1,
+        1,
+        7,
+        1,
+        7,
+        1.3,
+        1,
+        1.3
+       ]
+      }
+     ],
+     "spans": [
+      {
+       "offset": 250,
+       "length": 21
+      }
+     ]
+    },
+    {
+     "rowIndex": 2,
+     "columnIndex": 1,
+     "content": "276 V",
+     "boundingRegions": [
+      {
+       "pageNumber": 1,
+       "polygon": [
+        1,
+        1,
+        7,
+        1,
+        7,
+        1.3,
+        1,
+        1.3
+       ]
+      }
+     ],
+     "spans": [
+      {
+       "offset": 272,
+       "length": 5
+      }
+     ]
+    },
+    {
+     "rowIndex": 2,
+     "columnIndex": 2,
+     "content": "263 to 291 V",
+     "boundingRegions": [
+      {
+       "pageNumber": 1,
+       "polygon": [
+        1,
+        1,
+        7,
+        1,
+        7,
+        1.3,
+        1,
+        1.3
+       ]
+      }
+     ],
+     "spans": [
+      {
+       "offset": 278,
+       "length": 12
+      }
+     ]
+    }
+   ],
+   "boundingRegions": [
+    {
+     "pageNumber": 1,
+     "polygon": [
+      1,
+      4,
+      7,
+      4,
+      7,
+      5,
+      1,
+      5
+     ]
+    }
+   ],
+   "spans": [
+    {
+     "offset": 196,
+     "length": 94
+    }
+   ],
+   "caption": {
+    "content": "Table 1 Measurements"
+   }
+  }
+ ],
+ "figures": [
+  {
+   "boundingRegions": [
+    {
+     "pageNumber": 2,
+     "polygon": [
+      1,
+      3,
+      6,
+      3,
+      6,
+      6,
+      1,
+      6
+     ]
+    }
+   ],
+   "spans": [
+    {
+     "offset": 373,
+     "length": 16
+    }
+   ],
+   "caption": {
+    "content": "Figure 1 Sketch of switching arrangement"
+   }
+  }
+ ],
+ "styles": [
+  {
+   "isHandwritten": true,
+   "confidence": 0.9,
+   "spans": [
+    {
+     "offset": 311,
+     "length": 61
+    }
+   ]
+  }
+ ]
+}

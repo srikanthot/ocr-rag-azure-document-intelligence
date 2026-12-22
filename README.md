@@ -15,7 +15,7 @@ Everything also runs offline (Tesseract OCR, a local index and an extractive ans
 | **Figure captions** | `--caption-figures` crops each figure by its bounding polygon and asks an Azure OpenAI vision deployment for a factual description (stored in `image_caption`). |
 | **OCR ingestion (offline)** | `ingestion/extract_local.py`: PyMuPDF text and tables for native pages; Tesseract for image-only pages after erasing table ruling lines. |
 | **Indexing** | `ingestion/index_manuals.py` embeds chunks (Azure OpenAI) and upserts them to Azure AI Search (`infra/search-index.json`: vector field, semantic configuration). |
-| **Retrieval** | Hybrid BM25 + vector search fused with RRF and reordered by the semantic ranker. Relevance for the grounding gate is the reranker score normalised to 0–1. |
+| **Retrieval** | Hybrid BM25 + vector search fused with RRF and reordered by the semantic ranker. Relevance for the grounding gate is the reranker score normalised to 0-1. |
 | **Grounding** | The answer is generated only when the top result clears `MIN_GROUNDED_SCORE`; citations must map to retrieved chunks or the model is re-prompted once; confidence is high / medium / low. |
 | **API** | FastAPI `/chat` and `/health`; API-key (POC) or Microsoft Entra ID (managed identity) auth; audit records to Cosmos DB without question content; Power Apps-friendly JSON; static chat page. |
 | **Offline mode** | `SEARCH_BACKEND=local` (BM25 over the chunks file, coverage-based relevance) and `LLM_PROVIDER=mock` (extractive answers cited as `[Source N]`). |
